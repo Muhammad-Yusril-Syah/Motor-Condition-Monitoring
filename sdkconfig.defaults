@@ -1,0 +1,11 @@
+# Target chip for the Motor Condition Monitoring project.
+CONFIG_IDF_TARGET="esp32s3"
+
+# 1 kHz tick keeps sensor timing closer to real-time and makes pdMS_TO_TICKS precise.
+CONFIG_FREERTOS_HZ=1000
+
+# Keep INFO logs visible over the serial monitor.
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# WiFi + MQTT grow the application image beyond the default 1 MB partition.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
