@@ -9,7 +9,7 @@
 #include "esp_log.h"
 
 // Panggil header teman-temanmu
-#include "adxl345.h"
+#include "mpu9250.h"
 #include "htu21d.h"
 #include "sd_card.h"
 #include "oled.h"
