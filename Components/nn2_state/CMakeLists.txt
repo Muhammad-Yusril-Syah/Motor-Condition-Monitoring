@@ -1,8 +1,8 @@
 idf_component_register(
-    SRCS "mpu9250.c"
+    SRCS "nn2_state.c"
     INCLUDE_DIRS "include"
     REQUIRES
-        esp_driver_spi
+        nn2_types
+        esp_timer
         freertos
-        log
 )
