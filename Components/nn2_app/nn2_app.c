@@ -48,7 +48,6 @@ void task_read_sensors(void *pvParameters)
     }
 }
 
-
 // TASK 2: Tulis ke SD Card
 void task_write_sd(void *pvParameters) {
     sensor_data_t data;
