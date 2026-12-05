@@ -3,3 +3,4 @@ sdkconfig.old
 managed_components/
 .vscode/
 *.pyc
+/examples/oled_test/sdkconfig
