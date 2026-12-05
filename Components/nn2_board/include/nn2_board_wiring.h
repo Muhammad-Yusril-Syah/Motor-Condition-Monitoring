@@ -7,6 +7,7 @@
  * confirmed yet. These pins are safe from the SoC side for every ESP32-S3
  * variant, but they must still be checked against the real board silkscreen
  * and wiring before flashing.
+ * 
  *
  * ESP32-S3 GPIO rules used here:
  *   - valid range is 0-21 and 26-48 (GPIO 22-25 do not exist)
