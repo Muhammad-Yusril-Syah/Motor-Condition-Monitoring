@@ -9,8 +9,10 @@ REQUIRES
     nn2_board
     nn2_types
     nn2_state
+    nn2_config
     htu21d
     mpu9250
     oled
     sd_card
+    rt_prof
 )

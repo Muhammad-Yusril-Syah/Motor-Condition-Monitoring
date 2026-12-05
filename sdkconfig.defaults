@@ -9,3 +9,13 @@ CONFIG_LOG_DEFAULT_LEVEL_INFO=y
 
 # WiFi + MQTT grow the application image beyond the default 1 MB partition.
 CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+# FreeRTOS timing configuration
+CONFIG_FREERTOS_HZ=1000
+
+# Runtime statistics
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64=y
+
+# Keep TCP/IP task on core 0
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y
