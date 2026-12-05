@@ -1,14 +1,27 @@
-#pragma once
+
+#ifndef NN2_BOARD_H
+#define NN2_BOARD_H
+
 #include "esp_err.h"
-#include "driver/spi_master.h"
-#include "driver/i2c_master.h" 
+#include "driver/i2c_master.h"
 
-void board_spi_init(void);
-void board_i2c_init(void);
+#include "nn2_board_wiring.h"
 
-// Handle SPI
-extern spi_device_handle_t spi_handle_adxl;
-extern spi_device_handle_t spi_handle_sd;
+/* =====================================================
+ * BOARD INITIALIZATION
+ * ===================================================== */
 
-// Handle I2C
-extern i2c_master_bus_handle_t i2c_bus_handle; 
+esp_err_t board_spi_init(void);
+
+esp_err_t board_i2c_init(void);
+
+/* =====================================================
+ * I2C BUS HANDLE
+ * ===================================================== */
+
+i2c_master_bus_handle_t board_get_i2c_bus_handle(void);
+
+/* Temporary compatibility for existing nn2_app */
+extern i2c_master_bus_handle_t i2c_bus_handle;
+
+#endif

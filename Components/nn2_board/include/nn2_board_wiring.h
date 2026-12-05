@@ -1,25 +1,71 @@
-#pragma once
 
-/*
- * PROVISIONAL ESP32-S3 pin mapping.
- *
- * The exact board variant (DevKitC-1, DevKitM-1, XIAO, custom) has not been
- * confirmed yet. These pins are safe from the SoC side for every ESP32-S3
- * variant, but they must still be checked against the real board silkscreen
- * and wiring before flashing.
- * 
- *
- * ESP32-S3 GPIO rules used here:
- *   - valid range is 0-21 and 26-48 (GPIO 22-25 do not exist)
- *   - avoid 0, 3, 45, 46 (strapping pins)
- *   - avoid 19, 20 (native USB D-/D+)
- *   - avoid 26-32 (SPI flash)
- *   - avoid 33-37 (octal PSRAM on N16R8 style modules)
- */
-#define PIN_I2C_SDA     8
-#define PIN_I2C_SCL     9
-#define PIN_SPI_SCK     12
-#define PIN_SPI_MOSI    11
-#define PIN_SPI_MISO    13
-#define PIN_SPI_CS_ADXL 10
-#define PIN_SPI_CS_SD   14
+#ifndef NN2_BOARD_WIRING_H
+#define NN2_BOARD_WIRING_H
+
+#include "driver/spi_common.h"
+
+/* =====================================================
+ * I2C BUS
+ * ===================================================== */
+
+#define BOARD_I2C_SPEED_HZ       400000
+
+#define PIN_I2C_SDA              8
+#define PIN_I2C_SCL              9
+
+/* =====================================================
+ * SPI HOST CONFIGURATION
+ * ===================================================== */
+
+#define BOARD_SPI_MPU_HOST       SPI2_HOST
+#define BOARD_SPI_SD_HOST        SPI3_HOST
+
+/* =====================================================
+ * MPU9250 / MPU9255 - SPI2
+ * ===================================================== */
+
+#define PIN_MPU_CS               15
+#define PIN_MPU_MOSI             16
+#define PIN_MPU_MISO             18
+#define PIN_MPU_SCK              17
+
+#define BOARD_MPU_SPI_FREQ_HZ    500000
+#define BOARD_MPU_SPI_MODE       3
+
+/* =====================================================
+ * MICRO SD - SPI3
+ * ===================================================== */
+
+#define PIN_SD_CS                14
+#define PIN_SD_MOSI              5
+#define PIN_SD_MISO              7
+#define PIN_SD_SCK               6
+
+#define BOARD_SD_SPI_FREQ_HZ     4000000
+#define BOARD_SD_SPI_MODE        0
+
+/* =====================================================
+ * REAL-TIME STATUS GPIO
+ * ===================================================== */
+
+#define PIN_RT_STATUS0           21
+#define PIN_RT_STATUS1           47
+#define PIN_RT_STATUS2           4
+#define PIN_RT_STATUS3           10
+#define PIN_RT_TRACE             13
+
+/* =====================================================
+ * TEMPORARY COMPATIBILITY
+ * For legacy components during migration.
+ * Remove after ADXL345 is retired.
+ * ===================================================== */
+
+#define BOARD_SPI_HOST           BOARD_SPI_MPU_HOST
+
+#define PIN_SPI_SCK              PIN_MPU_SCK
+#define PIN_SPI_MOSI             PIN_MPU_MOSI
+#define PIN_SPI_MISO             PIN_MPU_MISO
+
+#define PIN_ADXL_CS              PIN_MPU_CS
+
+#endif
