@@ -5,11 +5,12 @@ idf_component_register(
     INCLUDE_DIRS
         "include"
 
-    REQUIRES
-        nn2_board
-        nn2_types
-        mpu9250
-        htu21d
-        oled
-        sd_card
+REQUIRES
+    nn2_board
+    nn2_types
+    nn2_state
+    htu21d
+    mpu9250
+    oled
+    sd_card
 )
